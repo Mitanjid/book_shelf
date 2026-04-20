@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px">
+  <div class="card" style="width:100%;max-width:400px">
+    <h2 style="font-size:18px;font-weight:500;margin-bottom:20px">Create account</h2>
+
+    {% if form.errors %}
+  <div class="alert-error">
+    {% for field in form %}
+      {% for error in field.errors %}
+        <div>{{ field.label }}: {{ error }}</div>
+      {% endfor %}
+    {% endfor %}
+    {% for error in form.non_field_errors %}
+      <div>{{ error }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+    <form method="POST" onsubmit="return validateForm()">
+      {% csrf_token %}
+
+      {% for field in form %}
+        <div class="form-group">
+          <label style="font-size:12px;color:#888780;font-weight:500">{{ field.label }}</label>
+
+          {% if field.html_name == 'password1' or field.html_name == 'password2' %}
+            <div style="position:relative">
+              <input
+                type="password"
+                name="{{ field.html_name }}"
+                id="id_{{ field.html_name }}"
+                style="width:100%;background:#F5F4F0;border:0.5px solid #e5e3dc;border-radius:8px;padding:9px 40px 9px 12px;font-size:13px;color:#2C2C2A;outline:none;box-sizing:border-box"
+              >
+              <span onclick="togglePassword('id_{{ field.html_name }}', this)"
+                style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:16px;color:#888780;user-select:none">
+                👁
+              </span>
+            </div>
+            {% if field.html_name == 'password1' %}
+              <div id="strength-bar" style="height:4px;border-radius:2px;background:#e5e3dc;margin-top:6px">
+                <div id="strength-fill" style="height:4px;border-radius:2px;width:0%;transition:width 0.3s,background 0.3s"></div>
+              </div>
+              <div id="strength-text" style="font-size:11px;color:#888780;margin-top:4px"></div>
+            {% endif %}
+
+          {% else %}
+            {{ field }}
+          {% endif %}
+
+        </div>
+      {% endfor %}
+
+      <div id="form-error" style="display:none;background:#FCEBEB;color:#791F1F;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:12px"></div>
+
+      <button type="submit" class="btn-primary" style="width:100%;margin-top:8px">Register</button>
+    </form>
+
+    <p style="font-size:13px;color:#888780;text-align:center;margin-top:16px">
+      Already have an account? <a href="{% url 'login' %}" style="color:#534AB7">Login</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  function togglePassword(fieldId, icon) {
+    var input = document.getElementById(fieldId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      icon.textContent = '👁';
+    }
+  }
+
+  var p1 = document.getElementById('id_password1');
+  if (p1) {
+    p1.addEventListener('input', function () {
+      var val = this.value;
+      var score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      var fill = document.getElementById('strength-fill');
+      var text = document.getElementById('strength-text');
+
+      if (val.length === 0) {
+        fill.style.width = '0%';
+        text.textContent = '';
+      } else if (score === 1) {
+        fill.style.width = '25%';
+        fill.style.background = '#E24B4A';
+        text.style.color = '#E24B4A';
+        text.textContent = 'Weak';
+      } else if (score === 2) {
+        fill.style.width = '50%';
+        fill.style.background = '#EF9F27';
+        text.style.color = '#EF9F27';
+        text.textContent = 'Fair';
+      } else if (score === 3) {
+        fill.style.width = '75%';
+        fill.style.background = '#5DCAA5';
+        text.style.color = '#5DCAA5';
+        text.textContent = 'Good';
+      } else if (score === 4) {
+        fill.style.width = '100%';
+        fill.style.background = '#1D9E75';
+        text.style.color = '#1D9E75';
+        text.textContent = 'Strong';
+      }
+    });
+  }
+
+  function validateForm() {
+    var p1 = document.getElementById('id_password1').value;
+    var p2 = document.getElementById('id_password2').value;
+    var errorDiv = document.getElementById('form-error');
+
+    if (p1.length < 8) {
+      errorDiv.style.display = 'block';
+      errorDiv.textContent = 'Password must be at least 8 characters.';
+      return false;
+    }
+    if (p1 !== p2) {
+      errorDiv.style.display = 'block';
+      errorDiv.textContent = 'Passwords do not match!';
+      return false;
+    }
+
+    var score = 0;
+    if (/[A-Z]/.test(p1)) score++;
+    if (/[0-9]/.test(p1)) score++;
+    if (/[^A-Za-z0-9]/.test(p1)) score++;
+
+    if (score < 2) {
+      errorDiv.style.display = 'block';
+      errorDiv.textContent = 'Password is too weak! Use uppercase, numbers or special characters.';
+      return false;
+    }
+
+    errorDiv.style.display = 'none';
+    return true;
+  }
+</script>
+{% endblock %}

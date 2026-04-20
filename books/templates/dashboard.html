@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+
+  <!-- Metric Cards -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px">
+    <div class="card" style="text-align:center">
+      <div style="font-size:11px;color:#888780;margin-bottom:6px">Total books</div>
+      <div style="font-size:28px;font-weight:500;color:#534AB7">{{ total_books }}</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:11px;color:#888780;margin-bottom:6px">Finished</div>
+      <div style="font-size:28px;font-weight:500;color:#534AB7">{{ total_finished }}</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:11px;color:#888780;margin-bottom:6px">Currently reading</div>
+      <div style="font-size:28px;font-weight:500;color:#534AB7">{{ total_reading }}</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div style="display:grid;grid-template-columns:3fr 2fr;gap:14px">
+    <div class="card">
+      <h3 style="font-size:14px;font-weight:500;margin-bottom:16px">Books finished per month</h3>
+      <canvas id="barChart" height="120"></canvas>
+    </div>
+    <div class="card">
+      <h3 style="font-size:14px;font-weight:500;margin-bottom:16px">Books by genre</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var months = {{ months|safe }},
+        counts = {{ counts|safe }},
+        genres = {{ genres|safe }};
+
+  new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+      labels: months,
+      datasets: [{
+        label: 'Books finished',
+        data: counts,
+        backgroundColor: '#EEEDFE',
+        borderColor: '#534AB7',
+        borderWidth: 2,
+        borderRadius: 6,
+      }]
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+  });
+
+  new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+      labels: genres.map(g => g.genre),
+      datasets: [{
+        data: genres.map(g => g.count),
+        backgroundColor: ['#534AB7','#5DCAA5','#EF9F27','#F0997B','#888780','#378ADD'],
+        borderWidth: 0,
+      }]
+    },
+    options: { plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+  });
+</script>
+{% endblock %}

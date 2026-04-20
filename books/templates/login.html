@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px">
+  <div class="card" style="width:100%;max-width:400px">
+    <h2 style="font-size:18px;font-weight:500;margin-bottom:20px">Welcome back</h2>
+    {% if form.errors %}
+      <div class="alert-error">Invalid username or password.</div>
+    {% endif %}
+    <form method="POST">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label>{{ field.label }}</label>
+          {{ field }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn-primary" style="width:100%;margin-top:8px">Login</button>
+    </form>
+    <p style="font-size:13px;color:#888780;text-align:center;margin-top:16px">
+      No account? <a href="{% url 'register' %}" style="color:#534AB7">Register</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

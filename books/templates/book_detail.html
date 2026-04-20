@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <div style="display:grid;grid-template-columns:220px 1fr;gap:20px">
+    <div>
+      {% if book.cover_image %}
+        <img src="{{ book.cover_image.url }}" style="width:100%;border-radius:12px;border:0.5px solid #e5e3dc">
+      {% else %}
+        <div style="background:#EEEDFE;border-radius:12px;height:280px;display:flex;align-items:center;justify-content:center;font-size:56px;border:0.5px solid #e5e3dc">📚</div>
+      {% endif %}
+    </div>
+    <div class="card">
+      <h1 style="font-size:22px;font-weight:500;margin-bottom:4px">{{ book.title }}</h1>
+      <p style="font-size:13px;color:#888780;margin-bottom:14px">{{ book.author }}</p>
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <span class="badge {% if book.status == 'finished' %}badge-done{% elif book.status == 'reading' %}badge-reading{% else %}badge-want{% endif %}">
+          {{ book.get_status_display }}
+        </span>
+        <span class="badge" style="background:#EEEDFE;color:#3C3489">{{ book.get_genre_display }}</span>
+      </div>
+      {% if book.rating %}
+      <div style="font-size:18px;color:#EF9F27;margin-bottom:14px">
+        {% for i in "12345" %}{% if forloop.counter <= book.rating %}★{% else %}☆{% endif %}{% endfor %}
+      </div>
+      {% endif %}
+      {% if book.description %}
+      <p style="font-size:13px;color:#5F5E5A;line-height:1.7;margin-bottom:16px">{{ book.description }}</p>
+      {% endif %}
+      {% if book.notes %}
+      <div style="margin-bottom:16px">
+        <div style="font-size:11px;color:#888780;font-weight:500;margin-bottom:6px">My notes</div>
+        <div style="background:#F5F4F0;border-radius:8px;padding:14px;font-size:13px;color:#5F5E5A;line-height:1.6">{{ book.notes }}</div>
+      </div>
+      {% endif %}
+      <div style="display:flex;gap:8px">
+        <a href="{% url 'edit_book' book.pk %}" style="background:#EEEDFE;color:#3C3489;border:none;border-radius:8px;padding:8px 18px;font-size:13px;text-decoration:none">Edit</a>
+        <a href="{% url 'delete_book' book.pk %}" style="background:#FCEBEB;color:#791F1F;border:none;border-radius:8px;padding:8px 18px;font-size:13px;text-decoration:none">Delete</a>
+        <a href="{% url 'shelf' %}" style="background:#fff;color:#888780;border:0.5px solid #e5e3dc;border-radius:8px;padding:8px 18px;font-size:13px;text-decoration:none">Back</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

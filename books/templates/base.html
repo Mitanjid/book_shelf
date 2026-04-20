@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookShelf</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #F5F4F0; color: #2C2C2A; }
+
+    .navbar {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 12px 40px;
+      background: #fff;
+      border-bottom: 0.5px solid #e5e3dc;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 18px; font-weight: 600; color: #2C2C2A; text-decoration: none; }
+    .logo span { color: #534AB7; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { font-size: 13px; color: #888780; text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: #2C2C2A; font-weight: 500; }
+    .nav-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #EEEDFE; color: #3C3489;
+      display: flex; align-items: center;
+      justify-content: center; font-size: 12px; font-weight: 500;
+    }
+    .btn-primary {
+      background: #534AB7; color: #fff;
+      border: none; border-radius: 8px;
+      padding: 8px 18px; font-size: 13px;
+      cursor: pointer; text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary {
+      background: #fff; color: #534AB7;
+      border: 0.5px solid #534AB7;
+      border-radius: 8px; padding: 8px 18px;
+      font-size: 13px; cursor: pointer;
+      text-decoration: none; display: inline-block;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+    .card {
+      background: #fff; border-radius: 12px;
+      border: 0.5px solid #e5e3dc; padding: 20px;
+    }
+    .badge {
+      font-size: 11px; padding: 3px 10px;
+      border-radius: 20px; display: inline-block;
+    }
+    .badge-done { background: #EAF3DE; color: #27500A; }
+    .badge-reading { background: #EEEDFE; color: #3C3489; }
+    .badge-want { background: #FAEEDA; color: #633806; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 12px; color: #888780; font-weight: 500; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: #F5F4F0; border: 0.5px solid #e5e3dc;
+      border-radius: 8px; padding: 9px 12px;
+      font-size: 13px; color: #2C2C2A;
+      outline: none; font-family: inherit;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: #534AB7; }
+
+    .alert-error {
+      background: #FCEBEB; color: #791F1F;
+      border-radius: 8px; padding: 10px 14px;
+      font-size: 13px; margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+{% if user.is_authenticated %}
+<nav class="navbar">
+  <a class="logo" href="{% url 'shelf' %}">Book<span>Shelf</span></a>
+  <div class="nav-links">
+    <a href="{% url 'shelf' %}" {% if request.resolver_match.url_name == 'shelf' %}class="active"{% endif %}>My shelf</a>
+    <a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}class="active"{% endif %}>Dashboard</a>
+    <a href="{% url 'add_book' %}" class="btn-primary">+ Add book</a>
+    <div class="nav-avatar">{{ user.username|first|upper }}</div>
+    <a href="{% url 'logout' %}" style="font-size:13px;color:#888780;">Logout</a>
+  </div>
+</nav>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

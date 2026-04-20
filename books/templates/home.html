@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;padding:40px">
+  <h1 style="font-size:36px;font-weight:600">Book<span style="color:#534AB7">Shelf</span></h1>
+  <p style="font-size:16px;color:#888780;max-width:400px">Track every book you read, are reading, or want to read. Your personal reading journal.</p>
+  <div style="display:flex;gap:12px;margin-top:10px">
+    <a href="{% url 'register' %}" class="btn-primary">Get started</a>
+    <a href="{% url 'login' %}" class="btn-secondary">Login</a>
+  </div>
+</div>
+{% endblock %}

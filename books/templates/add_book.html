@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="max-width:700px">
+  <div class="card">
+    <h2 style="font-size:18px;font-weight:500;margin-bottom:20px">
+      {% if edit %}Edit book{% else %}Add a new book{% endif %}
+    </h2>
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group">
+          <label>Book title</label>
+          {{ form.title }}
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          {{ form.author }}
+        </div>
+        <div class="form-group">
+          <label>Genre</label>
+          {{ form.genre }}
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          {{ form.status }}
+        </div>
+        <div class="form-group">
+          <label>Rating (0-5)</label>
+          {{ form.rating }}
+        </div>
+        <div class="form-group">
+          <label>Cover image</label>
+          {{ form.cover_image }}
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Description</label>
+          {{ form.description }}
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>My notes</label>
+          {{ form.notes }}
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+        <a href="{% url 'shelf' %}" class="btn-secondary">Cancel</a>
+        <button type="submit" class="btn-primary">{% if edit %}Save changes{% else %}Add book{% endif %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

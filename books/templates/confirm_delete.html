@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px">
+  <div class="card" style="max-width:420px;width:100%;text-align:center">
+    <div style="font-size:40px;margin-bottom:14px">🗑️</div>
+    <h2 style="font-size:18px;font-weight:500;margin-bottom:8px">Delete this book?</h2>
+    <p style="font-size:13px;color:#888780;margin-bottom:24px">"{{ book.title }}" will be permanently deleted.</p>
+    <form method="POST" style="display:flex;gap:10px;justify-content:center">
+      {% csrf_token %}
+      <a href="{% url 'shelf' %}" class="btn-secondary">Cancel</a>
+      <button type="submit" style="background:#E24B4A;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:13px;cursor:pointer">Yes, delete</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
